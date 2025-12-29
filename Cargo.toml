@@ -1,0 +1,67 @@
+[package]
+name = "ledger-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "High-throughput distributed double-entry ledger"
+license = "MIT"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+
+# Zero-copy serialization
+rkyv = { version = "0.8", features = ["bytecheck"] }
+
+# Channels for pipeline stages
+crossbeam-channel = "0.5"
+
+# Buffer management
+bytes = "1"
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Checksum for WAL entries
+crc32fast = "1"
+
+# Fast hashmaps (FxHash for hot-path HashMap)
+rustc-hash = "2"
+
+# File locking for stub lease manager
+fs2 = "0.4"
+
+# libc for fdatasync
+libc = "0.2"
+
+# Async streams
+futures = "0.3"
+tokio-stream = "0.1"
+
+[dependencies.ctrlc]
+version = "3"
+features = ["termination"]
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+rand = "0.9"
+tempfile = "3"
+
+[[bench]]
+name = "engine_bench"
+harness = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+
+[profile.bench]
+lto = true
+codegen-units = 1
